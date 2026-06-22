@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>Assets\DaliMaster.ico</ApplicationIcon>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>DaliMaster</AssemblyName>
+    <RootNamespace>DaliMaster.App</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="WPF-UI" Version="3.0.5" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.2" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DaliMaster.Core\DaliMaster.Core.csproj" />
+    <ProjectReference Include="..\DaliMaster.Transport\DaliMaster.Transport.csproj" />
+    <ProjectReference Include="..\DaliMaster.Protocol\DaliMaster.Protocol.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets\DaliMaster.ico" />
+  </ItemGroup>
+</Project>

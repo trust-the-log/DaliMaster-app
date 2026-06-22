@@ -1,0 +1,23 @@
+<UserControl x:Class="DaliMaster.App.Views.MonitorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="clr-namespace:DaliMaster.App.Services">
+  <Grid Margin="16">
+    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+    <TextBlock Text="{loc:T mon_title}" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,12" />
+    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,8">
+      <Button Content="{loc:T mon_start}" Command="{Binding StartCommand}" Margin="0,0,6,0" />
+      <Button Content="{loc:T mon_stop}" Command="{Binding StopCommand}" Margin="0,0,6,0" />
+      <Button Content="{loc:T common_clear}" Command="{Binding ClearCommand}" />
+    </StackPanel>
+    <DataGrid Grid.Row="2" ItemsSource="{Binding Rows}" AutoGenerateColumns="False" IsReadOnly="True"
+              HeadersVisibility="Column" FontFamily="Consolas">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="{loc:T mon_time}" Binding="{Binding Time}" Width="120" />
+        <DataGridTextColumn Header="{loc:T mon_dir}" Binding="{Binding Dir}" Width="80" />
+        <DataGridTextColumn Header="{loc:T mon_data}" Binding="{Binding Hex}" Width="*" />
+      </DataGrid.Columns>
+    </DataGrid>
+    <TextBlock Grid.Row="3" Text="{Binding StatusText}" Opacity="0.8" Margin="0,8,0,0" />
+  </Grid>
+</UserControl>

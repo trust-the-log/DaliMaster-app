@@ -1,0 +1,32 @@
+<Application x:Class="DaliMaster.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:vm="clr-namespace:DaliMaster.App.ViewModels"
+             xmlns:vw="clr-namespace:DaliMaster.App.Views"
+             xmlns:cv="clr-namespace:DaliMaster.App.Converters">
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ui:ThemesDictionary Theme="Dark" />
+        <ui:ControlsDictionary />
+      </ResourceDictionary.MergedDictionaries>
+
+      <cv:BoolToBrushConverter x:Key="BoolToBrush" />
+      <cv:LevelToPercentConverter x:Key="LevelToPercent" />
+      <cv:HexBytesConverter x:Key="HexBytes" />
+      <cv:BoolToVisibilityConverter x:Key="BoolToVis" />
+
+      <!-- Mappatura ViewModel → View -->
+      <DataTemplate DataType="{x:Type vm:DevicesViewModel}">      <vw:DevicesView /></DataTemplate>
+      <DataTemplate DataType="{x:Type vm:CommissioningViewModel}"><vw:CommissioningView /></DataTemplate>
+      <DataTemplate DataType="{x:Type vm:GroupsViewModel}">       <vw:GroupsView /></DataTemplate>
+      <DataTemplate DataType="{x:Type vm:ScenesViewModel}">       <vw:ScenesView /></DataTemplate>
+      <DataTemplate DataType="{x:Type vm:ConsoleViewModel}">      <vw:ConsoleView /></DataTemplate>
+      <DataTemplate DataType="{x:Type vm:MonitorViewModel}">      <vw:MonitorView /></DataTemplate>
+      <DataTemplate DataType="{x:Type vm:LogViewModel}">          <vw:LogView /></DataTemplate>
+      <DataTemplate DataType="{x:Type vm:OtaViewModel}">          <vw:OtaView /></DataTemplate>
+      <DataTemplate DataType="{x:Type vm:SettingsViewModel}">     <vw:SettingsView /></DataTemplate>
+    </ResourceDictionary>
+  </Application.Resources>
+</Application>

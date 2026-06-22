@@ -1,0 +1,71 @@
+<UserControl x:Class="DaliMaster.App.Views.DevicesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="clr-namespace:DaliMaster.App.Services">
+  <Grid Margin="8">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="2*" /><ColumnDefinition Width="320" /></Grid.ColumnDefinitions>
+    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+
+    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+      <Button Content="{loc:T dev_scan}" Command="{Binding ScanCommand}" Margin="0,0,8,0" />
+      <Button Content="{loc:T dev_loadnames}" Command="{Binding RefreshNamesCommand}" />
+    </StackPanel>
+
+    <DataGrid Grid.Row="1" ItemsSource="{Binding Devices}" SelectedItem="{Binding SelectedDevice}"
+              AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column" GridLinesVisibility="Horizontal">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="{loc:T col_addr}" Binding="{Binding ShortAddress}" Width="60" />
+        <DataGridTextColumn Header="{loc:T col_name}" Binding="{Binding Name}" Width="*" />
+        <DataGridTextColumn Header="{loc:T col_level}" Binding="{Binding Level}" Width="80" />
+        <DataGridCheckBoxColumn Header="{loc:T col_online}" Binding="{Binding Online}" Width="70" />
+      </DataGrid.Columns>
+    </DataGrid>
+
+    <Border Grid.Column="1" Grid.Row="0" Grid.RowSpan="2" Margin="8,0,0,0" Padding="12"
+            BorderBrush="#22FFFFFF" BorderThickness="1" CornerRadius="6">
+      <StackPanel>
+        <TextBlock Text="{loc:T dev_detail}" FontWeight="SemiBold" Margin="0,0,0,8" />
+        <StackPanel>
+          <TextBlock Text="{loc:T common_name}" />
+          <Grid Margin="0,2,0,8">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <TextBox Text="{Binding EditName, UpdateSourceTrigger=PropertyChanged}" />
+            <Button Grid.Column="1" Content="{loc:T common_save}" Margin="6,0,0,0" Command="{Binding SaveNameCommand}" />
+          </Grid>
+
+          <TextBlock Text="{loc:T dev_level}" />
+          <Slider Minimum="0" Maximum="254" Value="{Binding SelectedLevel}" Margin="0,2" />
+          <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+            <Button Content="{loc:T dev_set}" Command="{Binding SetLevelCommand}" Margin="0,0,6,0" />
+            <Button Content="{loc:T dev_on}" Command="{Binding OnCommand}" Margin="0,0,6,0" />
+            <Button Content="{loc:T dev_off}" Command="{Binding OffCommand}" Margin="0,0,6,0" />
+            <Button Content="{loc:T dev_identify}" Command="{Binding IdentifyCommand}" />
+          </StackPanel>
+
+          <Button Content="{loc:T dev_readparams}" Command="{Binding ReadParamsCommand}" Margin="0,0,0,8" />
+          <Grid DataContext="{Binding Params}">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <StackPanel>
+              <TextBlock Text="{loc:T dev_actual}" Opacity="0.8" />
+              <TextBlock Text="{loc:T dev_max}" Opacity="0.8" />
+              <TextBlock Text="{loc:T dev_min}" Opacity="0.8" />
+              <TextBlock Text="{loc:T dev_poweron}" Opacity="0.8" />
+              <TextBlock Text="{loc:T dev_failure}" Opacity="0.8" />
+              <TextBlock Text="{loc:T dev_type}" Opacity="0.8" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+              <TextBlock Text="{Binding ActualLevel}" />
+              <TextBlock Text="{Binding MaxLevel}" />
+              <TextBlock Text="{Binding MinLevel}" />
+              <TextBlock Text="{Binding PowerOnLevel}" />
+              <TextBlock Text="{Binding FailureLevel}" />
+              <TextBlock Text="{Binding DeviceType}" />
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+
+    <TextBlock Grid.Row="2" Grid.ColumnSpan="2" Margin="0,8,0,0" Opacity="0.8" Text="{Binding StatusText}" />
+  </Grid>
+</UserControl>

@@ -1,0 +1,11 @@
+<UserControl x:Class="DaliMaster.App.Views.LogView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="clr-namespace:DaliMaster.App.Services">
+  <Grid Margin="16">
+    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+    <TextBlock Text="{loc:T log_title}" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,12" />
+    <Button Grid.Row="1" Content="{loc:T common_clear}" Command="{Binding ClearCommand}" HorizontalAlignment="Left" Margin="0,0,0,8" />
+    <ListBox Grid.Row="2" ItemsSource="{Binding Lines}" FontFamily="Consolas" />
+  </Grid>
+</UserControl>

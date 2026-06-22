@@ -1,0 +1,102 @@
+<UserControl x:Class="DaliMaster.App.Views.CommissioningView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="clr-namespace:DaliMaster.App.Services">
+  <Grid Margin="16">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <TextBlock Text="{loc:T comm_title}" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,12" />
+
+    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,12">
+      <ComboBox Width="240" SelectedIndex="{Binding ModeIndex, Mode=TwoWay}">
+        <ComboBoxItem Content="{loc:T comm_mode_scan}" />
+        <ComboBoxItem Content="{loc:T comm_mode_new}" />
+        <ComboBoxItem Content="{loc:T comm_mode_manual}" />
+      </ComboBox>
+    </StackPanel>
+
+    <Grid Grid.Row="2">
+      
+      <Grid Visibility="{Binding IsScanMode, Converter={StaticResource BoolToVis}}">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+          <Button Content="{loc:T comm_scan_btn}" Command="{Binding ScanExistingCommand}" Margin="0,0,8,0" />
+          <Button Content="{loc:T comm_identify_full}" Command="{Binding IdentifyFullCommand}" />
+        </StackPanel>
+        <DataGrid Grid.Row="1" ItemsSource="{Binding Discovered}" SelectedItem="{Binding SelectedDevice}"
+                  AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column" GridLinesVisibility="Horizontal">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="{loc:T col_addr}"        Binding="{Binding AddrText}"    Width="70" />
+            <DataGridTextColumn Header="{loc:T comm_col_type}"   Binding="{Binding TypeText}"    Width="110" />
+            <DataGridTextColumn Header="{loc:T comm_col_ver}"    Binding="{Binding VersionText}" Width="90" />
+            <DataGridTextColumn Header="{loc:T comm_col_gtin}"   Binding="{Binding GtinText}"    Width="*" />
+            <DataGridTextColumn Header="{loc:T comm_col_fw}"     Binding="{Binding FwText}"      Width="100" />
+            <DataGridTextColumn Header="{loc:T comm_col_status}" Binding="{Binding Status}"      Width="70" />
+          </DataGrid.Columns>
+        </DataGrid>
+      </Grid>
+
+      <StackPanel MaxWidth="520" HorizontalAlignment="Left"
+                  Visibility="{Binding IsNewMode, Converter={StaticResource BoolToVis}}">
+        <TextBlock Text="{loc:T comm_new_hint}" Opacity="0.85" TextWrapping="Wrap" Margin="0,0,0,10" />
+        <Button Content="{loc:T comm_start}" Command="{Binding StartCommand}" Margin="0,0,0,12" />
+
+        <Border BorderBrush="#22FFFFFF" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,12">
+          <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <StackPanel>
+              <TextBlock Text="{loc:T comm_state}" Opacity="0.8" />
+              <TextBlock Text="{loc:T comm_found}" Opacity="0.8" />
+              <TextBlock Text="{loc:T comm_remaining}" Opacity="0.8" />
+              <TextBlock Text="{loc:T comm_random}" Opacity="0.8" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+              <TextBlock Text="{Binding State}" />
+              <TextBlock Text="{Binding Found}" />
+              <TextBlock Text="{Binding Remaining}" />
+              <TextBlock Text="{Binding RandomHex}" />
+            </StackPanel>
+          </Grid>
+        </Border>
+
+        <Border BorderBrush="#22FFFFFF" BorderThickness="1" CornerRadius="6" Padding="12"
+                Visibility="{Binding WaitingUser, Converter={StaticResource BoolToVis}}">
+          <StackPanel>
+            <TextBlock Text="{loc:T comm_waiting}" FontWeight="SemiBold" Margin="0,0,0,8" />
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+              <TextBlock Text="{loc:T comm_suggested}" VerticalAlignment="Center" Opacity="0.8" Margin="0,0,6,0" />
+              <TextBlock Text="{Binding SuggestedFree}" VerticalAlignment="Center" />
+            </StackPanel>
+            <TextBlock Text="{loc:T comm_assignaddr}" />
+            <TextBox Text="{Binding AssignAddr}" Width="90" HorizontalAlignment="Left" Margin="0,2,0,8" />
+            <TextBlock Text="{loc:T common_name}" />
+            <TextBox Text="{Binding AssignName, UpdateSourceTrigger=PropertyChanged}" Margin="0,2,0,8" />
+            <StackPanel Orientation="Horizontal">
+              <Button Content="{loc:T comm_assign}" Command="{Binding AssignCommand}" Margin="0,0,6,0" />
+              <Button Content="{loc:T comm_skip}" Command="{Binding SkipCommand}" Margin="0,0,6,0" />
+              <Button Content="{loc:T comm_finish}" Command="{Binding FinishCommand}" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+
+      <StackPanel MaxWidth="520" HorizontalAlignment="Left"
+                  Visibility="{Binding IsManualMode, Converter={StaticResource BoolToVis}}">
+        <TextBlock Text="{loc:T comm_manual_hint}" Opacity="0.85" TextWrapping="Wrap" Margin="0,0,0,12" />
+        <TextBlock Text="{loc:T comm_select_device}" />
+        <ComboBox Width="200" HorizontalAlignment="Left" Margin="0,2,0,10"
+                  ItemsSource="{Binding Discovered}" SelectedItem="{Binding SelectedDevice}" DisplayMemberPath="AddrText" />
+        <TextBlock Text="{loc:T comm_target}" />
+        <TextBox Text="{Binding TargetAddress}" Width="90" HorizontalAlignment="Left" Margin="0,2,0,12" />
+        <Button Content="{loc:T comm_reassign}" Command="{Binding ReassignCommand}" HorizontalAlignment="Left" />
+      </StackPanel>
+    </Grid>
+
+    <TextBlock Grid.Row="3" Text="{Binding StatusText}" Opacity="0.85" Margin="0,12,0,0" TextWrapping="Wrap" />
+  </Grid>
+</UserControl>

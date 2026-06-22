@@ -1,0 +1,42 @@
+<UserControl x:Class="DaliMaster.App.Views.ScenesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="clr-namespace:DaliMaster.App.Services">
+  <Grid Margin="16">
+    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+
+    <TextBlock Text="{loc:T scene_title}" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,12" />
+
+    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,12">
+      <TextBlock Text="{loc:T common_device}" VerticalAlignment="Center" Margin="0,0,8,0" />
+      <ComboBox Width="240" ItemsSource="{Binding Devices}" SelectedItem="{Binding SelectedDevice}" DisplayMemberPath="Display" />
+      <TextBlock Text="{loc:T scene_storelevel}" VerticalAlignment="Center" Margin="16,0,8,0" />
+      <TextBox Width="60" Text="{Binding StoreLevel}" />
+      <Button Content="{loc:T scene_readall}" Command="{Binding ReadAllCommand}" Margin="16,0,0,0" />
+    </StackPanel>
+
+    <DataGrid Grid.Row="2" ItemsSource="{Binding Scenes}" AutoGenerateColumns="False" IsReadOnly="True"
+              HeadersVisibility="Column" CanUserAddRows="False">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="{loc:T scene_col}" Binding="{Binding Index}" Width="80" />
+        <DataGridTextColumn Header="{loc:T col_level}" Binding="{Binding LevelText}" Width="120" />
+        <DataGridTemplateColumn Header="{loc:T scene_actions}" Width="*">
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate>
+              <StackPanel Orientation="Horizontal">
+                <Button Content="{loc:T scene_store}" Margin="2"
+                        Command="{Binding DataContext.StoreCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
+                <Button Content="{loc:T scene_recall}" Margin="2"
+                        Command="{Binding DataContext.RecallCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
+                <Button Content="{loc:T scene_remove}" Margin="2"
+                        Command="{Binding DataContext.RemoveCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
+              </StackPanel>
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+      </DataGrid.Columns>
+    </DataGrid>
+
+    <TextBlock Grid.Row="3" Text="{Binding StatusText}" Opacity="0.8" Margin="0,12,0,0" />
+  </Grid>
+</UserControl>

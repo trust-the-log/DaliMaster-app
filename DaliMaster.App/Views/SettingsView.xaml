@@ -1,0 +1,61 @@
+<UserControl x:Class="DaliMaster.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="clr-namespace:DaliMaster.App.Services">
+  <ScrollViewer>
+    <StackPanel Margin="16" MaxWidth="640" HorizontalAlignment="Left">
+      <TextBlock Text="{loc:T set_title}" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,12" />
+
+      <Border BorderBrush="#22FFFFFF" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,16">
+        <StackPanel>
+          <TextBlock Text="{loc:T set_appearance}" FontWeight="SemiBold" Margin="0,0,0,8" />
+          <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <StackPanel Margin="0,0,8,0">
+              <TextBlock Text="{loc:T set_theme}" />
+              <ComboBox SelectedIndex="{Binding ThemeIndex, Mode=TwoWay}" Margin="0,4,0,0">
+                <ComboBoxItem Content="{loc:T theme_auto}" />
+                <ComboBoxItem Content="{loc:T theme_light}" />
+                <ComboBoxItem Content="{loc:T theme_dark}" />
+              </ComboBox>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Margin="8,0,0,0">
+              <TextBlock Text="{loc:T set_language}" />
+              <ComboBox SelectedIndex="{Binding LanguageIndex, Mode=TwoWay}" Margin="0,4,0,0">
+                <ComboBoxItem Content="Italiano" />
+                <ComboBoxItem Content="English" />
+              </ComboBox>
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <TextBlock Text="{loc:T set_wifi}" FontWeight="SemiBold" Margin="0,0,0,4" />
+      <TextBlock Text="{loc:T common_ssid}" />
+      <TextBox Text="{Binding Ssid, UpdateSourceTrigger=PropertyChanged}" Margin="0,2,0,6" />
+      <TextBlock Text="{loc:T common_password}" />
+      <TextBox Text="{Binding Password, UpdateSourceTrigger=PropertyChanged}" Margin="0,2,0,6" />
+      <Button Content="{loc:T set_connectwifi}" Command="{Binding ConnectStaCommand}" HorizontalAlignment="Left" Margin="0,0,0,16" />
+
+      <TextBlock Text="{loc:T set_ap}" FontWeight="SemiBold" Margin="0,0,0,4" />
+      <TextBox Text="{Binding ApSsid, UpdateSourceTrigger=PropertyChanged}" Margin="0,2,0,6" />
+      <TextBox Text="{Binding ApPassword, UpdateSourceTrigger=PropertyChanged}" Margin="0,2,0,6" />
+      <TextBox Text="{Binding ApIp, UpdateSourceTrigger=PropertyChanged}" Margin="0,2,0,6" />
+      <Button Content="{loc:T set_applyap}" Command="{Binding SetApCommand}" HorizontalAlignment="Left" Margin="0,0,0,16" />
+
+      <TextBlock Text="{loc:T set_backup}" FontWeight="SemiBold" Margin="0,0,0,4" />
+      <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+        <Button Content="{loc:T set_export}" Command="{Binding ExportBackupCommand}" Margin="0,0,6,0" />
+        <Button Content="{loc:T set_import}" Command="{Binding ImportBackupCommand}" />
+      </StackPanel>
+
+      <TextBlock Text="{loc:T set_maint}" FontWeight="SemiBold" Margin="0,0,0,4" />
+      <StackPanel Orientation="Horizontal">
+        <Button Content="{loc:T set_reboot}" Command="{Binding RebootCommand}" Margin="0,0,6,0" />
+        <Button Content="{loc:T set_clearlamps}" Command="{Binding ClearLampsCommand}" />
+      </StackPanel>
+
+      <TextBlock Text="{Binding StatusText}" Opacity="0.85" Margin="0,16,0,0" TextWrapping="Wrap" />
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>
